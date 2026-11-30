@@ -1,5 +1,7 @@
 # AegisLens
 
+[![Demo Video](https://img.shields.io/badge/Demo_Video-YouTube-FF0000?logo=youtube)](https://youtu.be/l6-0fIWru_8)
+
 **Real-Time Multimodal Accessibility & Scam/Phishing Guardian across Chrome Web + Installable Chrome MV3 Side Panel Extension.**
 
 Built for **#BuildHybridAI 2026** using **Chrome Built-in AI (Gemini Nano 4)** and **Firebase AI Logic Hybrid Inference** (`ONLY_ON_DEVICE` local sentinel + user-approved `ONLY_IN_CLOUD` `gemini-4-hydrogen` / `gemini-4-neon` forensic escalation).
