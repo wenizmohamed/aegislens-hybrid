@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // AegisLens Zero-URL Threat Receipts:
+    // Proves threat triage and escalation without storing raw URLs, emails, phone numbers, or page text.
+    function validSignalCount(counts, key) {
+      return !(key in counts) || (counts[key] is int && counts[key] >= 0 && counts[key] <= 50);
+    }
+
+    function validThreatReceipt(data) {
+      return data.keys().hasOnly([
+        'at',
+        'sessionId',
+        'verdict',
+        'riskScore',
+        'category',
+        'detector',
+        'escalator',
+        'signalCounts',
+        'strippedUrls',
+        'strippedPii',
+        'wireGuard',
+        'caregiverLang',
+        'payloadSha256'
+      ])
+      && data.sessionId is string
+      && data.sessionId.matches('^anon_[0-9a-f-]{36}$')
+      && data.verdict in ['SAFE', 'CAUTION', 'HIGH_RISK', 'CRITICAL_SCAM']
+      && data.riskScore is int && data.riskScore >= 0 && data.riskScore <= 100
+      && data.category in [
+        'PHISHING_LURE',
+        'BEC_WIRE_FRAUD',
+        'DARK_PATTERN',
+        'TECH_SUPPORT_SCAM',
+        'ACCESSIBILITY_SAFE',
+        'BILINGUAL_DELIVERY_SCAM',
+        'OTHER_THREAT'
+      ]
+      && data.detector in ['on_device', 'rules_only']
+      && data.escalator in ['none', 'in_cloud', 'on_device']
+      && data.signalCounts is map
+      && data.signalCounts.keys().hasOnly([
+        'URGENCY',
+        'CREDENTIAL_HARVEST',
+        'SPOOFED_LINK',
+        'DARK_PATTERN',
+        'PAYMENT_LURE',
+        'IMPERSONATION',
+        'JARGON_COMPLEXITY'
+      ])
+      && validSignalCount(data.signalCounts, 'URGENCY')
+      && validSignalCount(data.signalCounts, 'CREDENTIAL_HARVEST')
+      && validSignalCount(data.signalCounts, 'SPOOFED_LINK')
+      && validSignalCount(data.signalCounts, 'DARK_PATTERN')
+      && validSignalCount(data.signalCounts, 'PAYMENT_LURE')
+      && validSignalCount(data.signalCounts, 'IMPERSONATION')
+      && validSignalCount(data.signalCounts, 'JARGON_COMPLEXITY')
+      && data.strippedUrls is int && data.strippedUrls >= 0
+      && data.strippedPii is int && data.strippedPii >= 0
+      && data.wireGuard == 'zero_url_pass'
+      && data.caregiverLang in ['en', 'ar', 'es']
+      && data.payloadSha256 is string
+      && data.payloadSha256.matches('^[0-9a-f]{64}$')
+      && data.at == request.time;
+    }
+
+    match /aegislens_receipts/{id} {
+      allow read: if resource.data.sessionId is string
+                  && resource.data.sessionId.matches('^anon_[0-9a-f-]{36}$');
+      allow create: if validThreatReceipt(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

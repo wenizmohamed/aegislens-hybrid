@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "aegislens_cloud_model": {
+      "defaultValue": { "value": "gemini-4-hydrogen" },
+      "description": "Cloud Gemini 4 model (Firebase AI Logic) used only on user-approved scrubbed forensic escalations.",
+      "valueType": "STRING"
+    },
+    "aegislens_escalation_threshold": {
+      "defaultValue": { "value": "45" },
+      "description": "Minimum local risk score (0-100) that triggers the cloud forensic escalation recommendation.",
+      "valueType": "NUMBER"
+    },
+    "aegislens_allow_local_escalation": {
+      "defaultValue": { "value": "true" },
+      "description": "Allow users to run forensic breakdown 100% locally via Gemini Nano without calling cloud.",
+      "valueType": "BOOLEAN"
+    },
+    "aegislens_default_caregiver_lang": {
+      "defaultValue": { "value": "en" },
+      "description": "Default language for the Family-Caregiver Alert Card (en, ar, es).",
+      "valueType": "STRING"
+    },
+    "aegislens_max_chars": {
+      "defaultValue": { "value": "8000" },
+      "description": "Maximum character window scanned per on-device AegisLens inspection.",
+      "valueType": "NUMBER"
+    }
+  }
+}

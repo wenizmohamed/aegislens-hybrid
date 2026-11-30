@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AegisLens — Real-Time Hybrid AI Accessibility &amp; Scam Guardian</title>
+  <meta name="description" content="Real-Time Multimodal Accessibility &amp; Scam/Phishing Guardian powered by Chrome Built-in AI Gemini Nano 4 + Firebase AI Logic Hybrid Inference." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f264a'/%3E%3Cpath d='M16 4.5L6.5 8.5v7c0 6.2 4 11.4 9.5 13 5.5-1.6 9.5-6.8 9.5-13v-7L16 4.5z' fill='none' stroke='%2338bdf8' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='15' r='4.2' fill='%2310b981'/%3E%3Ccircle cx='16' cy='15' r='1.8' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("aegislens_theme");
+        document.documentElement.dataset.theme = (t === "night" || t === "day") ? t : "day";
+        var d = localStorage.getItem("aegislens_dyslexia");
+        if (d === "on") document.documentElement.dataset.dyslexia = "on";
+      } catch (e) {
+        document.documentElement.dataset.theme = "day";
+      }
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-zaA0EunT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BZgkA19X.css">
+</head>
+<body>
+  <a href="#mainWorkspace" class="skip-link">Skip to Guardian workspace</a>
+
+  <div class="app-shell">
+    <!-- High-Trust Civic Guardian Top Navigation -->
+    <header class="topbar" role="banner">
+      <div class="topbar-brand">
+        <a href="#top" class="brand-lockup" aria-label="AegisLens Guardian Home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M14 2.5L4.5 6.5v6.8c0 5.8 3.9 10.7 9.5 12.2 5.6-1.5 9.5-6.4 9.5-12.2V6.5L14 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="14" cy="13.5" r="4.2" fill="#10b981" />
+              <circle cx="14" cy="13.5" r="1.7" fill="#ffffff" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>AegisLens</strong>
+            <span class="brand-sub">Civic AI Guardian</span>
+          </span>
+        </a>
+
+        <span class="status-pill live-pill" id="topPrivacyPill" aria-live="polite">
+          <span class="dot ok" aria-hidden="true"></span>
+          <span>0 B Browsing History Uploaded</span>
+        </span>
+      </div>
+
+      <!-- Accessibility & Guardian Controls -->
+      <div class="topbar-controls">
+        <button type="button" id="btnReadAloud" class="ctrl-btn" aria-pressed="false" title="Read the Easy-Read summary aloud using Web Speech API">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M3 7v4h3.2l4 3.2V3.8l-4 3.2H3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M13 6.2a3.8 3.8 0 0 1 0 5.6M15.2 4.1a6.6 6.6 0 0 1 0 9.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span id="readAloudLabel">Read Aloud</span>
+        </button>
+
+        <button type="button" id="dyslexiaToggle" class="ctrl-btn" aria-pressed="false" title="Toggle Dyslexia-Friendly wide spacing and hyperlegible typography">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M3 13.5L6.5 4.5h1L11 13.5M4.3 10.5h5.4M12.5 8.5h3.5M14.2 6.8v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="dyslexiaLabel">Easy-Read Mode</span>
+        </button>
+
+        <button type="button" id="btnStressTest" class="ctrl-btn ctrl-accent" title="Run 10-Vector Adversarial Scam &amp; Dark-Pattern Stress Test locally">
+          <span class="dot ok" aria-hidden="true"></span>
+          <span>10-Vector Test</span>
+        </button>
+
+        <button type="button" id="themeToggle" class="ctrl-btn" aria-pressed="false" title="Switch between Daylight High-Contrast and Nightshift Shield themes">
+          <svg class="icon-sun" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.6 5.6 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" />
+          </svg>
+          <span id="themeToggleLabel">Nightshift</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Banner + Runtime Telemetry -->
+    <section id="top" class="hero-band">
+      <div class="hero-copy">
+        <p class="eyebrow">CHROME BUILT-IN AI GEMINI NANO 4 + FIREBASE AI LOGIC HYBRID</p>
+        <h1 class="hero-title">Always-On Local Scam Shield &amp; <span class="serif-accent">Easy-Read Accessibility</span></h1>
+        <p class="hero-lede">
+          Continuous protection on every SMS, checkout page, pop-up, and dense medical notice runs <strong>100% locally in your browser</strong> at <strong>$0 cloud cost</strong> and <strong>&lt;150ms latency</strong>. Only when you approve forensic escalation do scrubbed, zero-URL threat signals reach cloud <strong>Gemini 4</strong>.
+        </p>
+      </div>
+      <div class="hero-telemetry">
+        <div class="tele-card">
+          <span class="tele-k">LOCAL SENTINEL</span>
+          <strong class="tele-v" id="nanoStatusBadge">Checking Chrome Gemini Nano 4...</strong>
+        </div>
+        <div class="tele-card">
+          <span class="tele-k">FIREBASE REMOTE CONFIG</span>
+          <strong class="tele-v" id="policyBadge">Loading policy...</strong>
+        </div>
+        <div class="tele-card">
+          <span class="tele-k">LAST SCAN TELEMETRY</span>
+          <strong class="tele-v mono" id="latencyBadge">Local: -- ms · Cloud: $0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary 3-Tab Navigation -->
+    <nav class="tab-bar" role="tablist" aria-label="AegisLens sections">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="scanner">
+        <span class="tab-num">01</span>
+        <span>Guardian Scanner &amp; Easy-Read</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="forensic">
+        <span class="tab-num">02</span>
+        <span>Forensic Escalation &amp; Caregiver Card</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="audit">
+        <span class="tab-num">03</span>
+        <span>Zero-URL Audit &amp; Rules</span>
+      </button>
+    </nav>
+
+    <!-- Collapsible 10-Vector Adversarial Stress Test Drawer -->
+    <section id="stressDrawer" class="surface-card stress-drawer" hidden aria-live="polite">
+      <div class="drawer-head">
+        <div>
+          <span class="badge badge-ok" id="stressHeadline">10/10 Caught On-Device · 0 B Browsing History Uploaded</span>
+          <span class="muted mono" id="stressMeta"></span>
+        </div>
+        <button type="button" id="btnCloseStress" class="btn-outline-sm">Hide</button>
+      </div>
+      <div id="stressGrid" class="stress-grid"></div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="mainWorkspace">
+      <!-- TAB 1: GUARDIAN SCANNER & EASY-READ -->
+      <section class="tab-panel" data-panel="scanner">
+        <!-- 6 Realistic Presets Strip -->
+        <div class="surface-card presets-card">
+          <div class="card-head-inline">
+            <div>
+              <h2 class="section-title">Interactive Threat &amp; Accessibility Presets</h2>
+              <p class="muted">Select any real-world SMS, BEC email, deceptive checkout, tech-support pop-up, dense discharge note, or bilingual lure to inspect locally.</p>
+            </div>
+            <span class="badge badge-neutral">6 Verified Scenarios</span>
+          </div>
+          <div id="presetGrid" class="preset-grid" role="group" aria-label="Test presets"></div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Left: Input Panel -->
+          <div class="surface-card input-card">
+            <div class="card-head-inline">
+              <div>
+                <h2 class="section-title">Live Content Inspector (On-Device Only)</h2>
+                <p class="muted" id="inputSourceLabel">Paste any webpage text, SMS, email, checkout clause, or medical/legal notice.</p>
+              </div>
+              <span class="mono muted" id="charCount">0 chars</span>
+            </div>
+
+            <label for="scanInput" class="sr-only">Text to scan locally with AegisLens</label>
+            <textarea id="scanInput" class="scan-textarea" rows="10" placeholder="Paste an SMS, email, checkout fine print, pop-up alert, or dense medical/legal paragraph here..."></textarea>
+
+            <div class="action-row">
+              <button type="button" id="btnScan" class="btn-primary">
+                <span>Scan On-Device (&lt;150ms · $0)</span>
+              </button>
+              <button type="button" id="btnClear" class="btn-outline">Clear</button>
+            </div>
+
+            <div class="privacy-note">
+              <strong>Privacy Boundary:</strong> Clicking <em>Scan On-Device</em> executes Chrome Built-in AI <code>InferenceMode.ONLY_ON_DEVICE</code> + deterministic threat rules directly inside this browser tab. <strong>Zero URLs and zero page bytes leave your device.</strong>
+            </div>
+          </div>
+
+          <!-- Right: Verdict + Easy-Read Output -->
+          <div class="results-stack">
+            <!-- Verdict & Signal Meter Card -->
+            <div class="surface-card verdict-card" id="verdictCard" aria-live="polite">
+              <div class="verdict-top">
+                <div class="gauge-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 96 96" width="84" height="84">
+                    <circle class="gauge-bg" cx="48" cy="48" r="39" />
+                    <circle class="gauge-fill" id="gaugeRing" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="245" />
+                  </svg>
+                  <div class="gauge-center">
+                    <strong id="riskScoreNum" class="mono">0</strong>
+                    <span>/100</span>
+                  </div>
+                </div>
+
+                <div class="verdict-meta">
+                  <div class="verdict-badges">
+                    <span class="badge badge-ok" id="verdictBadge">READY</span>
+                    <span class="badge badge-neutral" id="categoryBadge">AWAITING SCAN</span>
+                    <span class="badge badge-info" id="detectorSourceBadge">On-Device Sentinel</span>
+                  </div>
+                  <h3 class="verdict-title" id="verdictTitle">Load a preset or paste text to inspect locally</h3>
+                  <p class="muted" id="verdictSubtitle">0 ms · $0.00 cloud cost · 0 B uploaded</p>
+                </div>
+              </div>
+
+              <div id="signalChips" class="signal-chips"></div>
+              <div id="findingsList" class="findings-list"></div>
+
+              <!-- Escalation CTA Banner -->
+              <div id="escalationBanner" class="escalation-banner" hidden>
+                <div>
+                  <strong>High-Risk Signals Detected Locally</strong>
+                  <p class="muted">Strip all raw URLs &amp; PII on-device, then burst only structural indicators to cloud Gemini 4 for an Attack Playbook + Multilingual Caregiver Alert Card.</p>
+                </div>
+                <button type="button" id="btnGoEscalate" class="btn-danger">
+                  Escalate Scrubbed Threat Signals to Cloud &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- 1-Click Cognitive & Low-Vision Easy-Read Panel -->
+            <div class="surface-card easyread-card" id="easyReadCard">
+              <div class="card-head-inline">
+                <div>
+                  <h3 class="section-title">1-Click Cognitive &amp; Low-Vision Easy-Read (100% Local)</h3>
+                  <p class="muted" id="easyReadSub">Plain-language 6th-grade breakdown built completely on-device.</p>
+                </div>
+                <div class="inline-actions">
+                  <span class="badge badge-ok" id="gradeBadge">Grade 6 Easy-Read</span>
+                  <button type="button" id="btnCardReadAloud" class="btn-outline-sm">Speak Summary</button>
+                </div>
+              </div>
+
+              <p class="easyread-headline" id="easyReadHeadline">Scan any notice to generate a calm plain-language translation.</p>
+              <ul id="easyReadBullets" class="easyread-bullets"></ul>
+
+              <div id="glossarySection" class="glossary-section" hidden>
+                <h4 class="mini-label">Plain-Language Jargon Glossary</h4>
+                <div id="glossaryChips" class="glossary-chips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FORENSIC ESCALATION & CAREGIVER CARD -->
+      <section class="tab-panel" data-panel="forensic" hidden>
+        <div class="two-col-grid">
+          <!-- Left: Escalation Controls + Live Outbound Wiretap Proof -->
+          <div class="results-stack">
+            <div class="surface-card">
+              <div class="card-head-inline">
+                <div>
+                  <h2 class="section-title">User-Approved Cloud Forensic Escalation</h2>
+                  <p class="muted">Only anonymized structural threat indicators cross the wire after passing the Zero-URL Wiretap Guard.</p>
+                </div>
+                <span class="badge badge-info" id="forensicRouteBadge">Hybrid Gate: Armed</span>
+              </div>
+
+              <div class="form-grid">
+                <label class="field-group">
+                  <span class="mini-label">Family-Caregiver Alert Language</span>
+                  <select id="caregiverLang" class="select-input">
+                    <option value="en">English (en)</option>
+                    <option value="ar">العربية — Arabic (ar)</option>
+                    <option value="es">Español — Spanish (es)</option>
+                  </select>
+                </label>
+
+                <label class="field-group">
+                  <span class="mini-label">Cloud Forensic Model (Firebase AI Logic)</span>
+                  <select id="cloudModelSelect" class="select-input">
+                    <option value="gemini-4-hydrogen">gemini-4-hydrogen (Flagship Efficiency)</option>
+                    <option value="gemini-4-neon">gemini-4-neon (Security Specialist)</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="chkLocalEscalation" />
+                <span>Keep forensic breakdown 100% local (Gemini Nano / deterministic offline card — zero network calls)</span>
+              </label>
+
+              <div class="action-row">
+                <button type="button" id="btnEscalateCloud" class="btn-primary">
+                  Escalate Scrubbed Threat Signals to Cloud
+                </button>
+                <button type="button" id="btnDownloadCert" class="btn-outline">
+                  Download Zero-URL Certificate (.json)
+                </button>
+              </div>
+
+              <p class="status-line" id="forensicStatus">Ready. Review the Zero-URL wiretap payload below before escalating.</p>
+            </div>
+
+            <!-- Live Outbound Wiretap + SHA-256 Proof -->
+            <div class="surface-card wiretap-card">
+              <div class="card-head-inline">
+                <div>
+                  <h3 class="section-title">Live Outbound Wiretap &amp; SHA-256 Proof</h3>
+                  <p class="muted">Exact text inspected by the Wire Guard. Zero raw URLs, zero emails, zero phone numbers, zero page prose.</p>
+                </div>
+                <span class="badge badge-ok" id="wireGuardBadge">ZERO_URL_PASS</span>
+              </div>
+
+              <div class="wire-metrics" id="wireMetrics">
+                <span class="wire-pill ok">0 Raw URLs on Wire</span>
+                <span class="wire-pill ok">0 Raw PII on Wire</span>
+                <span class="wire-pill">0 Stripped Locally</span>
+              </div>
+
+              <div class="sha-bar">
+                <span class="mini-label">OUTBOUND SHA-256</span>
+                <code id="wireSha256" class="mono sha-code">Pending local scan...</code>
+              </div>
+
+              <pre id="wirePayload" class="code-box mono">Run a local scan in Tab 01 to generate the scrubbed Zero-URL wiretap brief.</pre>
+            </div>
+          </div>
+
+          <!-- Right: Cloud Forensic Output (Playbook + Checklist + Caregiver Card) -->
+          <div class="results-stack">
+            <div class="surface-card forensic-output-card" aria-live="polite">
+              <div class="card-head-inline">
+                <div>
+                  <h2 class="section-title">Forensic Verdict, Safe Checklist &amp; Caregiver Card</h2>
+                  <p class="muted" id="forensicModelMeta">Waiting for user-approved escalation...</p>
+                </div>
+                <div class="inline-actions">
+                  <button type="button" id="btnCopyCaregiver" class="btn-outline-sm" disabled>Copy Caregiver Card</button>
+                  <button type="button" id="btnSpeakCaregiver" class="btn-outline-sm" disabled>Read Card</button>
+                </div>
+              </div>
+
+              <div id="forensicSections" class="forensic-sections">
+                <div class="empty-state">
+                  Click <strong>Escalate Scrubbed Threat Signals to Cloud</strong> to generate:
+                  <ol>
+                    <li><strong>Forensic Scam Verdict &amp; Attack Playbook Breakdown</strong></li>
+                    <li><strong>Verified Safe-Action Checklist</strong></li>
+                    <li><strong>Multilingual Family-Caregiver Alert Card</strong> (English / Arabic / Spanish)</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ZERO-URL AUDIT & RULES -->
+      <section class="tab-panel" data-panel="audit" hidden>
+        <!-- Latency & Cost-Savings Inline SVG Chart -->
+        <div class="surface-card">
+          <div class="card-head-inline">
+            <div>
+              <h2 class="section-title">Hybrid Architecture Benchmark: 1,000 Continuous Page Scans</h2>
+              <p class="muted">Why on-device Gemini Nano 4 + selective cloud Gemini 4 escalation beats cloud-only polling on cost, latency, and zero browsing-history surveillance.</p>
+            </div>
+            <span class="badge badge-ok" id="savingsHeadlineBadge">96.0% Cloud Cost Saved · 0 B History Uploaded</span>
+          </div>
+
+          <div class="bench-controls">
+            <label class="range-label">
+              <span>Continuous Page Scans: <strong id="lblScansCount" class="mono">1,000</strong></span>
+              <input type="range" id="rangeScans" min="100" max="5000" step="100" value="1000" />
+            </label>
+            <label class="range-label">
+              <span>High-Risk Cloud Escalation Rate: <strong id="lblEscRate" class="mono">4%</strong></span>
+              <input type="range" id="rangeEscRate" min="1" max="20" step="1" value="4" />
+            </label>
+          </div>
+
+          <div id="benchmarkSvgHost" class="svg-chart-host"></div>
+          <div id="benchmarkStats" class="bench-stats-grid"></div>
+        </div>
+
+        <!-- Interactive firestore.rules 8-Vector Evaluator -->
+        <div class="two-col-grid audit-grid">
+          <div class="surface-card">
+            <div class="card-head-inline">
+              <div>
+                <h2 class="section-title">Interactive <code>firestore.rules</code> 8-Vector Evaluator</h2>
+                <p class="muted">Verifies <code>/aegislens_receipts/{id}</code> blocks raw URLs, page text, email exfiltration, map string smuggling, and tampering.</p>
+              </div>
+              <button type="button" id="btnRunRules" class="btn-primary-sm">Run All 8 Vectors</button>
+            </div>
+
+            <div class="rules-summary-bar" id="rulesSummaryBar">
+              <span class="badge badge-ok" id="rulesSummaryBadge">7/7 Attacks Denied · 1/1 Clean Receipt Allowed</span>
+            </div>
+
+            <div id="rulesVectorList" class="rules-vector-list"></div>
+          </div>
+
+          <div class="results-stack">
+            <div class="surface-card">
+              <div class="card-head-inline">
+                <div>
+                  <h3 class="section-title">Hardened <code>firestore.rules</code> Contract</h3>
+                  <p class="muted">Append-only Zero-URL schema enforced server-side in Cloud Firestore.</p>
+                </div>
+                <span class="badge badge-neutral">/aegislens_receipts/{id}</span>
+              </div>
+              <pre id="rulesSourceBox" class="code-box mono rules-code"></pre>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-head-inline">
+                <div>
+                  <h3 class="section-title">Session Zero-URL Threat Receipts</h3>
+                  <p class="muted">Anonymized receipts written after verified escalations (counts + SHA-256 only).</p>
+                </div>
+                <span class="badge badge-info" id="receiptCountBadge">0 receipts</span>
+              </div>
+              <div id="receiptsList" class="receipts-list">
+                <p class="muted">No cloud escalations logged yet this session. Run an escalation in Tab 02 to record a Zero-URL receipt.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span><strong>AegisLens</strong> · Built for #BuildHybridAI 2026 with Chrome Built-in AI Gemini Nano 4 &amp; Firebase AI Logic</span>
+      <span>Apache-2.0 · Chrome MV3 Side Panel Extension included in <code>extension/dist/</code></span>
+    </footer>
+  </div>
+
+</body>
+</html>

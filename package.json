@@ -1,0 +1,33 @@
+{
+  "name": "aegislens-hybrid",
+  "version": "1.0.0",
+  "description": "AegisLens: Real-Time Multimodal Accessibility & Scam/Phishing Guardian powered by Chrome Built-in AI Gemini Nano 4 + Firebase AI Logic Hybrid Inference.",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:ext": "vite build --config vite.config.ext.js",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "firebase-ai-logic",
+    "hybrid-ai",
+    "gemini-nano",
+    "gemini-4",
+    "accessibility",
+    "scam-detection",
+    "chrome-extension"
+  ],
+  "author": "Mohamed Sidahmed (Weni)",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "type": "module"
+}
